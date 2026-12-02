@@ -2,76 +2,179 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 <BaseLayout title="Kdizajn — GSAP Test">
+  <div class="cursor-light" id="cursorLight"></div>
+  <div class="cursor-trail" id="cursorTrail"></div>
+
   <section class="hero-wrap">
     <div class="hero-head">
       <h1 class="hero-title">Kdizajn — Mint Test OK</h1>
       <p class="hero-sub">Lokalni build i Cloudflare deploy aktivni.</p>
     </div>
-    <div class="cards-grid">
-      <div class="gsap-card">Kartica 1</div>
-      <div class="gsap-card">Kartica 2</div>
-      <div class="gsap-card">Kartica 3</div>
-    </div>
   </section>
 </BaseLayout>
 
 <style>
+  :global(body) {
+    background-color: #0f172a;
+    color: #f8fafc;
+    overflow-x: hidden;
+  }
+
+  .hero-wrap {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin: 80px auto;
+    padding: 0 24px;
+  }
+
   .hero-head {
     margin-bottom: 32px;
   }
+
   .hero-title {
     margin: 0 0 8px;
-    font-size: 32px;
+    font-size: 42px;
+    font-weight: 700;
     line-height: 1.2;
+    letter-spacing: -0.02em;
   }
+
   .hero-sub {
     margin: 0;
+    font-size: 18px;
     color: #94a3b8;
   }
-  .cards-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
+
+  .cursor-light {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 350px;
+    height: 350px;
+    margin-left: -175px;
+    margin-top: -175px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, rgba(56, 189, 248, 0.03) 45%, transparent 70%);
+    pointer-events: none;
+    z-index: 1;
+    will-change: transform;
+    mix-blend-mode: screen;
   }
-  .gsap-card {
-    padding: 20px;
-    border-radius: 10px;
-    border: 1px solid #334155;
-    background: #1e293b;
-    transition: transform 0.2s ease, border-color 0.2s ease;
-  }
-  .gsap-card:hover {
-    transform: translateY(-4px);
-    border-color: #64748b;
-  }
-  @media (max-width: 700px) {
-    .cards-grid {
-      grid-template-columns: 1fr;
-    }
+
+  .cursor-trail {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 500px;
+    height: 500px;
+    margin-left: -250px;
+    margin-top: -250px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(14, 165, 233, 0.08) 0%, rgba(30, 41, 59, 0) 70%);
+    pointer-events: none;
+    z-index: 1;
+    will-change: transform;
+    mix-blend-mode: screen;
   }
 </style>
 
 <script>
   import gsap from "gsap";
 
-  const ctx = gsap.context(() => {
-    gsap.from(".hero-title, .hero-sub", {
-      y: 20,
-      opacity: 0,
-      duration: 0.7,
-      stagger: 0.12,
-      ease: "power2.out",
+  let ctx: gsap.Context;
+
+  function initPage() {
+    ctx = gsap.context(() => {
+      gsap.from(".hero-title, .hero-sub", {
+        y: 20,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.12,
+        ease: "power2.out",
+      });
     });
 
-    gsap.from(".gsap-card", {
-      y: 18,
-      opacity: 0,
-      duration: 0.6,
-      stagger: 0.1,
-      delay: 0.2,
-      ease: "power2.out",
-    });
-  });
+    const light = document.getElementById("cursorLight");
+    const trail = document.getElementById("cursorTrail");
 
-  document.addEventListener("astro:before-swap", () => ctx.revert(), { once: true });
+    if (!light || !trail) return;
+
+    let mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+    let posLight = { x: mouse.x, y: mouse.y };
+    let posTrail = { x: mouse.x, y: mouse.y };
+
+    let lastMouse = { x: mouse.x, y: mouse.y };
+    let velocity = { x: 0, y: 0 };
+    let speed = 0;
+    let inertiaX = 0;
+    let inertiaY = 0;
+
+    const onMouseMove = (e: MouseEvent) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    };
+
+    window.addEventListener("mousemove", onMouseMove);
+
+    // Initial set
+    gsap.set(light, { x: mouse.x, y: mouse.y });
+    gsap.set(trail, { x: mouse.x, y: mouse.y });
+
+    const updateCursor = () => {
+      // Calculate velocity
+      const vx = mouse.x - lastMouse.x;
+      const vy = mouse.y - lastMouse.y;
+      lastMouse.x = mouse.x;
+      lastMouse.y = mouse.y;
+
+      const currentSpeed = Math.sqrt(vx * vx + vy * vy);
+      speed += (currentSpeed - speed) * 0.2;
+
+      // Inertia when stopping
+      if (currentSpeed < 0.5) {
+        inertiaX += (0 - inertiaX) * 0.1;
+        inertiaY += (0 - inertiaY) * 0.1;
+      } else {
+        inertiaX = vx * 0.8;
+        inertiaY = vy * 0.8;
+      }
+
+      // Lerp positions
+      posLight.x += (mouse.x - posLight.x) * 0.25;
+      posLight.y += (mouse.y - posLight.y) * 0.25;
+
+      posTrail.x += (mouse.x - posTrail.x) * 0.08;
+      posTrail.y += (mouse.y - posTrail.y) * 0.08;
+
+      // Stretch & angle calculation
+      const angle = Math.atan2(vy, vx);
+      const scaleX = 1 + Math.min(speed * 0.015, 0.4);
+      const scaleY = 1 - Math.min(speed * 0.01, 0.25);
+
+      if (light) {
+        light.style.transform = `translate3d(${posLight.x + inertiaX}px, ${posLight.y + inertiaY}px, 0) rotate(${angle}rad) scale(${scaleX}, ${scaleY})`;
+      }
+
+      if (trail) {
+        trail.style.transform = `translate3d(${posTrail.x}px, ${posTrail.y}px, 0)`;
+      }
+    };
+
+    gsap.ticker.add(updateCursor);
+
+    const cleanup = () => {
+      window.removeEventListener("mousemove", onMouseMove);
+      gsap.ticker.remove(updateCursor);
+      ctx && ctx.revert();
+    };
+
+    document.addEventListener("astro:before-swap", cleanup, { once: true });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initPage);
+  } else {
+    initPage();
+  }
 </script>
