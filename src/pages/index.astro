@@ -1,34 +1,22 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
+import Layout from "../layouts/Layout.astro";
 ---
-<BaseLayout title="Kdizajn — GSAP Test">
-  <div class="cursor-light" id="cursorLight"></div>
-  <div class="cursor-trail cursor-trail-1" id="cursorTrail1"></div>
-  <div class="cursor-trail cursor-trail-2" id="cursorTrail2"></div>
-  <div class="cursor-trail cursor-trail-3" id="cursorTrail3"></div>
-  <div class="cursor-trail cursor-trail-4" id="cursorTrail4"></div>
-
+<Layout title="Kdizajn — GSAP Test" description="Lokalni build i Cloudflare deploy aktivni.">
   <section class="hero-wrap">
     <div class="hero-head">
       <h1 class="hero-title">Kdizajn — Mint Test OK</h1>
       <p class="hero-sub">Lokalni build i Cloudflare deploy aktivni.</p>
     </div>
   </section>
-</BaseLayout>
+</Layout>
 
 <style>
-  :global(body) {
-    background-color: #0f172a;
-    color: #f8fafc;
-    overflow-x: hidden;
-  }
-
   .hero-wrap {
     position: relative;
     z-index: 2;
     max-width: 800px;
-    margin: 80px auto;
-    padding: 0 24px;
+    margin: 40px auto;
+    padding: 0;
   }
 
   .hero-head {
@@ -48,50 +36,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     font-size: 18px;
     color: #94a3b8;
   }
-
-  .cursor-light {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 350px;
-    height: 350px;
-    margin-left: -175px;
-    margin-top: -175px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, rgba(56, 189, 248, 0.03) 45%, transparent 70%);
-    pointer-events: none;
-    z-index: 1;
-    will-change: transform;
-    mix-blend-mode: screen;
-  }
-
-  .cursor-trail {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 400px;
-    height: 400px;
-    margin-left: -200px;
-    margin-top: -200px;
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 1;
-    will-change: transform;
-    mix-blend-mode: screen;
-  }
-
-  .cursor-trail-1 {
-    background: radial-gradient(circle, rgba(14, 165, 233, 0.12) 0%, rgba(30, 41, 59, 0) 70%);
-  }
-  .cursor-trail-2 {
-    background: radial-gradient(circle, rgba(56, 189, 248, 0.1) 0%, rgba(30, 41, 59, 0) 70%);
-  }
-  .cursor-trail-3 {
-    background: radial-gradient(circle, rgba(2, 132, 199, 0.08) 0%, rgba(30, 41, 59, 0) 70%);
-  }
-  .cursor-trail-4 {
-    background: radial-gradient(circle, rgba(125, 211, 252, 0.06) 0%, rgba(30, 41, 59, 0) 70%);
-  }
 </style>
 
 <script>
@@ -99,7 +43,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
   let ctx: gsap.Context;
 
-  function initPage() {
+  function initHero() {
     ctx = gsap.context(() => {
       gsap.from(".hero-title, .hero-sub", {
         y: 20,
@@ -109,119 +53,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         ease: "power2.out",
       });
     });
-
-    const light = document.getElementById("cursorLight");
-    const t1 = document.getElementById("cursorTrail1");
-    const t2 = document.getElementById("cursorTrail2");
-    const t3 = document.getElementById("cursorTrail3");
-    const t4 = document.getElementById("cursorTrail4");
-
-    if (!light || !t1 || !t2 || !t3 || !t4) return;
-
-    let mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-    let posLight = { x: mouse.x, y: mouse.y };
-    
-    // Multiple trail layers with staggered lerp positions
-    let pos1 = { x: mouse.x, y: mouse.y };
-    let pos2 = { x: mouse.x, y: mouse.y };
-    let pos3 = { x: mouse.x, y: mouse.y };
-    let pos4 = { x: mouse.x, y: mouse.y };
-
-    let lastMouse = { x: mouse.x, y: mouse.y };
-    let speed = 0;
-    let inertiaX = 0;
-    let inertiaY = 0;
-
-    const onMouseMove = (e: MouseEvent) => {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-    };
-
-    window.addEventListener("mousemove", onMouseMove);
-
-    // Initial set
-    gsap.set(light, { x: mouse.x, y: mouse.y });
-    gsap.set(t1, { x: mouse.x, y: mouse.y });
-    gsap.set(t2, { x: mouse.x, y: mouse.y });
-    gsap.set(t3, { x: mouse.x, y: mouse.y });
-    gsap.set(t4, { x: mouse.x, y: mouse.y });
-
-    let time = 0;
-
-    const updateCursor = () => {
-      time += 0.06;
-      // Calculate velocity
-      const vx = mouse.x - lastMouse.x;
-      const vy = mouse.y - lastMouse.y;
-      lastMouse.x = mouse.x;
-      lastMouse.y = mouse.y;
-
-      const currentSpeed = Math.sqrt(vx * vx + vy * vy);
-      speed += (currentSpeed - speed) * 0.2;
-
-      // Inertia when stopping
-      if (currentSpeed < 0.5) {
-        inertiaX += (0 - inertiaX) * 0.1;
-        inertiaY += (0 - inertiaY) * 0.1;
-      } else {
-        inertiaX = vx * 0.8;
-        inertiaY = vy * 0.8;
-      }
-
-      // Lerp positions
-      posLight.x += (mouse.x - posLight.x) * 0.25;
-      posLight.y += (mouse.y - posLight.y) * 0.25;
-
-      pos1.x += (mouse.x - pos1.x) * 0.15;
-      pos1.y += (mouse.y - pos1.y) * 0.15;
-
-      pos2.x += (pos1.x - pos2.x) * 0.12;
-      pos2.y += (pos1.y - pos2.y) * 0.12;
-
-      pos3.x += (pos2.x - pos3.x) * 0.1;
-      pos3.y += (pos2.y - pos3.y) * 0.1;
-
-      pos4.x += (pos3.x - pos4.x) * 0.08;
-      pos4.y += (pos3.y - pos4.y) * 0.08;
-
-      // Stretch & angle calculation
-      const angle = Math.atan2(vy, vx);
-      const scaleX = 1 + Math.min(speed * 0.015, 0.4) + Math.sin(time * 2) * 0.05;
-      const scaleY = 1 - Math.min(speed * 0.01, 0.25) + Math.cos(time * 2) * 0.05;
-
-      if (light) {
-        light.style.transform = `translate3d(${posLight.x + inertiaX}px, ${posLight.y + inertiaY}px, 0) rotate(${angle}rad) scale(${scaleX}, ${scaleY})`;
-      }
-
-      // Wavy multi-layer application
-      if (t1) {
-        t1.style.transform = `translate3d(${pos1.x + Math.sin(time) * 10}px, ${pos1.y + Math.cos(time * 0.9) * 10}px, 0) scale(${1 + Math.sin(time) * 0.08})`;
-      }
-      if (t2) {
-        t2.style.transform = `translate3d(${pos2.x + Math.sin(time + 1) * 14}px, ${pos2.y + Math.cos(time * 0.9 + 1) * 14}px, 0) scale(${1 + Math.cos(time + 1) * 0.08})`;
-      }
-      if (t3) {
-        t3.style.transform = `translate3d(${pos3.x + Math.sin(time + 2) * 18}px, ${pos3.y + Math.cos(time * 0.9 + 2) * 18}px, 0) scale(${1 + Math.sin(time + 2) * 0.08})`;
-      }
-      if (t4) {
-        t4.style.transform = `translate3d(${pos4.x + Math.sin(time + 3) * 22}px, ${pos4.y + Math.cos(time * 0.9 + 3) * 22}px, 0) scale(${1 + Math.cos(time + 3) * 0.08})`;
-      }
-    };
-
-    gsap.ticker.add(updateCursor);
-
-    const cleanup = () => {
-      window.removeEventListener("mousemove", onMouseMove);
-      gsap.ticker.remove(updateCursor);
-      ctx && ctx.revert();
-    };
-
-    document.addEventListener("astro:before-swap", cleanup, { once: true });
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initPage);
+    document.addEventListener("DOMContentLoaded", initHero);
   } else {
-    initPage();
+    initHero();
   }
 </script>

@@ -1,0 +1,377 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = "Kdizajn — Mint Test", description = "Lokalni build i Cloudflare deploy aktivni." } = Astro.props;
+const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+
+const navItems = [
+  { href: "/", label: "Početna" },
+  { href: "/usluge", label: "Usluge" },
+  { href: "/o-nama", label: "O nama" },
+  { href: "/cenovnik", label: "Cenovnik" },
+  { href: "/kontakt", label: "Kontakt" },
+];
+---
+<!doctype html>
+<html lang="sr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --surface: #1e293b;
+        --border: #334155;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background: var(--bg);
+        color: var(--text);
+        font-family: system-ui, -apple-system, sans-serif;
+        overflow-x: hidden;
+      }
+      .site-header {
+        border-bottom: 1px solid var(--border);
+        padding: 16px 24px;
+        position: relative;
+        z-index: 10;
+        background: rgba(15, 23, 42, 0.9);
+        backdrop-filter: blur(8px);
+      }
+      .header-inner {
+        width: 100%;
+        max-width: 960px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand {
+        font-weight: 700;
+        font-size: 20px;
+        color: var(--text);
+        text-decoration: none;
+      }
+      .nav-links {
+        display: flex;
+        gap: 20px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        align-items: center;
+      }
+      .nav-links a {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 500;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--accent);
+      }
+      .menu-toggle {
+        display: none;
+        background: none;
+        border: none;
+        color: var(--text);
+        font-size: 24px;
+        cursor: pointer;
+      }
+      .site-main {
+        flex: 1;
+        padding: 48px 24px;
+        width: 100%;
+        max-width: 960px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+      }
+      .site-footer {
+        border-top: 1px solid var(--border);
+        padding: 24px;
+        text-align: center;
+        font-size: 13px;
+        color: var(--muted);
+        position: relative;
+        z-index: 2;
+      }
+
+      @media (max-width: 768px) {
+        .menu-toggle {
+          display: block;
+        }
+        .nav-links {
+          display: none;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          width: 100%;
+          background: var(--surface);
+          flex-direction: column;
+          padding: 20px;
+          border-bottom: 1px solid var(--border);
+          gap: 16px;
+        }
+        .nav-links.open {
+          display: flex;
+        }
+      }
+
+      .cursor-light {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 350px;
+        height: 350px;
+        margin-left: -175px;
+        margin-top: -175px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, rgba(56, 189, 248, 0.03) 45%, transparent 70%);
+        pointer-events: none;
+        z-index: 1;
+        will-change: transform;
+        mix-blend-mode: screen;
+      }
+
+      .cursor-trail {
+        position: fixed;
+        top: 0;
+        left: 0;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 1;
+        will-change: transform;
+        mix-blend-mode: screen;
+      }
+
+      .cursor-trail-1 {
+        width: 400px;
+        height: 400px;
+        margin-left: -200px;
+        margin-top: -200px;
+        background: radial-gradient(circle, rgba(14, 165, 233, 0.12) 0%, rgba(30, 41, 59, 0) 70%);
+      }
+      .cursor-trail-2 {
+        width: 328px; /* 400 * 0.82 */
+        height: 328px;
+        margin-left: -164px;
+        margin-top: -164px;
+        background: radial-gradient(circle, rgba(56, 189, 248, 0.1) 0%, rgba(30, 41, 59, 0) 70%);
+      }
+      .cursor-trail-3 {
+        width: 269px; /* 328 * 0.82 */
+        height: 269px;
+        margin-left: -134.5px;
+        margin-top: -134.5px;
+        background: radial-gradient(circle, rgba(2, 132, 199, 0.08) 0%, rgba(30, 41, 59, 0) 70%);
+      }
+      .cursor-trail-4 {
+        width: 221px; /* 269 * 0.82 */
+        height: 221px;
+        margin-left: -110.5px;
+        margin-top: -110.5px;
+        background: radial-gradient(circle, rgba(125, 211, 252, 0.06) 0%, rgba(30, 41, 59, 0) 70%);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="cursor-light" id="cursorLight"></div>
+    <div class="cursor-trail cursor-trail-1" id="cursorTrail1"></div>
+    <div class="cursor-trail cursor-trail-2" id="cursorTrail2"></div>
+    <div class="cursor-trail cursor-trail-3" id="cursorTrail3"></div>
+    <div class="cursor-trail cursor-trail-4" id="cursorTrail4"></div>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="/" class="brand">Kdizajn</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Otvori meni">☰</button>
+        <nav>
+          <ul class="nav-links" id="navLinks">
+            {navItems.map((item) => {
+              const isActive = pathname === item.href;
+              return (
+                <li>
+                  <a
+                    href={item.href}
+                    class={isActive ? "active" : ""}
+                    aria-current={isActive ? "page" : undefined}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="site-main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        kDizajn -- Mint N7010 <span id="live-clock"></span>
+      </div>
+    </footer>
+
+    <script>
+      import gsap from "gsap";
+
+      let ctx: gsap.Context;
+
+      function initPage() {
+        ctx = gsap.context(() => {
+          gsap.from(".hero-title, .hero-sub, .page-header", {
+            y: 20,
+            opacity: 0,
+            duration: 0.7,
+            stagger: 0.12,
+            ease: "power2.out",
+          });
+        });
+
+        const light = document.getElementById("cursorLight");
+        const t1 = document.getElementById("cursorTrail1");
+        const t2 = document.getElementById("cursorTrail2");
+        const t3 = document.getElementById("cursorTrail3");
+        const t4 = document.getElementById("cursorTrail4");
+
+        if (!light || !t1 || !t2 || !t3 || !t4) return;
+
+        let mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+        let posLight = { x: mouse.x, y: mouse.y };
+        
+        let pos1 = { x: mouse.x, y: mouse.y };
+        let pos2 = { x: mouse.x, y: mouse.y };
+        let pos3 = { x: mouse.x, y: mouse.y };
+        let pos4 = { x: mouse.x, y: mouse.y };
+
+        let lastMouse = { x: mouse.x, y: mouse.y };
+        let speed = 0;
+        let inertiaX = 0;
+        let inertiaY = 0;
+
+        const onMouseMove = (e: MouseEvent) => {
+          mouse.x = e.clientX;
+          mouse.y = e.clientY;
+        };
+
+        window.addEventListener("mousemove", onMouseMove);
+
+        gsap.set(light, { x: mouse.x, y: mouse.y });
+        gsap.set(t1, { x: mouse.x, y: mouse.y });
+        gsap.set(t2, { x: mouse.x, y: mouse.y });
+        gsap.set(t3, { x: mouse.x, y: mouse.y });
+        gsap.set(t4, { x: mouse.x, y: mouse.y });
+
+        let time = 0;
+
+        const updateCursor = () => {
+          time += 0.06;
+          const vx = mouse.x - lastMouse.x;
+          const vy = mouse.y - lastMouse.y;
+          lastMouse.x = mouse.x;
+          lastMouse.y = mouse.y;
+
+          const currentSpeed = Math.sqrt(vx * vx + vy * vy);
+          speed += (currentSpeed - speed) * 0.2;
+
+          if (currentSpeed < 0.5) {
+            inertiaX += (0 - inertiaX) * 0.1;
+            inertiaY += (0 - inertiaY) * 0.1;
+          } else {
+            inertiaX = vx * 0.8;
+            inertiaY = vy * 0.8;
+          }
+
+          posLight.x += (mouse.x - posLight.x) * 0.25;
+          posLight.y += (mouse.y - posLight.y) * 0.25;
+
+          pos1.x += (mouse.x - pos1.x) * 0.15;
+          pos1.y += (mouse.y - pos1.y) * 0.15;
+
+          pos2.x += (pos1.x - pos2.x) * 0.12;
+          pos2.y += (pos1.y - pos2.y) * 0.12;
+
+          pos3.x += (pos2.x - pos3.x) * 0.1;
+          pos3.y += (pos2.y - pos3.y) * 0.1;
+
+          pos4.x += (pos3.x - pos4.x) * 0.08;
+          pos4.y += (pos3.y - pos4.y) * 0.08;
+
+          const angle = Math.atan2(vy, vx);
+          const scaleX = 1 + Math.min(speed * 0.015, 0.4) + Math.sin(time * 2) * 0.05;
+          const scaleY = 1 - Math.min(speed * 0.01, 0.25) + Math.cos(time * 2) * 0.05;
+
+          if (light) {
+            light.style.transform = `translate3d(${posLight.x + inertiaX}px, ${posLight.y + inertiaY}px, 0) rotate(${angle}rad) scale(${scaleX}, ${scaleY})`;
+          }
+
+          if (t1) {
+            t1.style.transform = `translate3d(${pos1.x + Math.sin(time) * 10}px, ${pos1.y + Math.cos(time * 0.9) * 10}px, 0) scale(${1 + Math.sin(time) * 0.08})`;
+          }
+          if (t2) {
+            t2.style.transform = `translate3d(${pos2.x + Math.sin(time + 1) * 14}px, ${pos2.y + Math.cos(time * 0.9 + 1) * 14}px, 0) scale(${1 + Math.cos(time + 1) * 0.08})`;
+          }
+          if (t3) {
+            t3.style.transform = `translate3d(${pos3.x + Math.sin(time + 2) * 18}px, ${pos3.y + Math.cos(time * 0.9 + 2) * 18}px, 0) scale(${1 + Math.sin(time + 2) * 0.08})`;
+          }
+          if (t4) {
+            t4.style.transform = `translate3d(${pos4.x + Math.sin(time + 3) * 22}px, ${pos4.y + Math.cos(time * 0.9 + 3) * 22}px, 0) scale(${1 + Math.cos(time + 3) * 0.08})`;
+          }
+        };
+
+        gsap.ticker.add(updateCursor);
+
+        const cleanup = () => {
+          window.removeEventListener("mousemove", onMouseMove);
+          gsap.ticker.remove(updateCursor);
+          ctx && ctx.revert();
+        };
+
+        document.addEventListener("astro:before-swap", cleanup, { once: true });
+      }
+
+      const toggle = document.getElementById("menuToggle");
+      const links = document.getElementById("navLinks");
+      if (toggle && links) {
+        toggle.addEventListener("click", () => {
+          links.classList.toggle("open");
+        });
+      }
+
+      function updateClock() {
+        const clock = document.getElementById("live-clock");
+        if (clock) {
+          clock.textContent = new Date().toLocaleString();
+        }
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initPage);
+      } else {
+        initPage();
+      }
+    </script>
+  </body>
+</html>

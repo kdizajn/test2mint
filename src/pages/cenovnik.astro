@@ -1,0 +1,130 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+<Layout title="Kdizajn — Cenovnik" description="Pregled naših paketa i cena usluga.">
+  <div class="page-header">
+    <h1>Cenovnik</h1>
+    <p>Izaberite paket koji najviše odgovara vašim potrebama i započnite saradnju sa nama.</p>
+  </div>
+
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <h3>Osnovni paket</h3>
+      <div class="price">[CENA]</div>
+      <p class="price-desc">Idealno za manje prezentacije i lične sajtove.</p>
+      <ul class="features-list">
+        <li>Moderan jednopotezni sajt</li>
+        <li>Responzivan dizajn</li>
+        <li>Osnovna SEO optimizacija</li>
+        <li>Kontakt forma</li>
+      </ul>
+      <a href="/kontakt" class="cta-button">Zatraži ponudu</a>
+    </div>
+
+    <div class="pricing-card featured">
+      <h3>Profesionalni paket</h3>
+      <div class="price">[CENA]</div>
+      <p class="price-desc">Najpopularniji izbor za biznise i preduzeća.</p>
+      <ul class="features-list">
+        <li>Višestranični sajt</li>
+        <li>Napredne animacije i efekti</li>
+        <li>Vrhunske performanse</li>
+        <li>Cloudflare deployment</li>
+      </ul>
+      <a href="/kontakt" class="cta-button">Zatraži ponudu</a>
+    </div>
+
+    <div class="pricing-card">
+      <h3>Enterprise paket</h3>
+      <div class="price">[CENA]</div>
+      <p class="price-desc">Sveobuhvatna rešenja po meri za velike sisteme.</p>
+      <ul class="features-list">
+        <li>Napredne web aplikacije</li>
+        <li>Integracija sa servisima</li>
+        <li>Dugoročno održavanje</li>
+        <li>Prioritetna podrška 24/7</li>
+      </ul>
+      <a href="/kontakt" class="cta-button">Zatraži ponudu</a>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .page-header {
+    margin-bottom: 40px;
+  }
+  .page-header h1 {
+    font-size: 36px;
+    margin: 0 0 12px;
+  }
+  .page-header p {
+    color: var(--muted);
+    font-size: 16px;
+    margin: 0;
+    max-width: 600px;
+    line-height: 1.5;
+  }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .pricing-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .pricing-card.featured {
+    border-color: var(--accent);
+  }
+  .pricing-card h3 {
+    margin: 0 0 8px;
+    font-size: 20px;
+  }
+  .price {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 12px 0;
+  }
+  .price-desc {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 20px;
+    min-height: 40px;
+  }
+  .features-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 24px;
+    flex: 1;
+  }
+  .features-list li {
+    font-size: 14px;
+    color: var(--text);
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .features-list li:last-child {
+    border-bottom: none;
+  }
+  .cta-button {
+    display: inline-block;
+    text-align: center;
+    background: var(--accent);
+    color: var(--bg);
+    padding: 12px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: opacity 0.2s;
+  }
+  .cta-button:hover {
+    opacity: 0.9;
+  }
+</style>

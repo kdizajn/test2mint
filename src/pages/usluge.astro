@@ -1,0 +1,75 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+<Layout title="Kdizajn — Usluge" description="Pregled naših usluga i rešenja.">
+  <div class="page-header">
+    <h1>Usluge</h1>
+    <p>Pružamo profesionalna rešenja prilagođena vašim potrebama, sa fokusom na kvalitet, performanse i moderan dizajn.</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <h3>Web Razvoj</h3>
+      <p>Izrada modernih, brzih i responzivnih veb sajtova i aplikacija korišćenjem najnovijih tehnologija poput Astro-a i Tailwind-a.</p>
+    </div>
+    <div class="service-card">
+      <h3>UI/UX Dizajn</h3>
+      <p>Kkreiranje intuitivnih i vizuelno privlačnih korisničkih interfejsa koji obezbeđuju odlično korisničko iskustvo.</p>
+    </div>
+    <div class="service-card">
+      <h3>Optimizacija Performansi</h3>
+      <p>Ubrzavanje postojećih sajtova, optimizacija učitavanja i postizanje vrhunskih rezultata na pretraživačima.</p>
+    </div>
+    <div class="service-card">
+      <h3>Cloudflare Deployment</h3>
+      <p>Podešavanje pouzdanog i brzog hostovanja uz globalnu CDN infrastrukturu i visoku sigurnost.</p>
+    </div>
+    <div class="service-card">
+      <h3>Održavanje i Podrška</h3>
+      <p>Stalni nadzor, redovna ažuriranja i tehnička podrška kako bi vaš digitalni proizvod uvek funkcionisao besprekorno.</p>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .page-header {
+    margin-bottom: 40px;
+  }
+  .page-header h1 {
+    font-size: 36px;
+    margin: 0 0 12px;
+  }
+  .page-header p {
+    color: var(--muted);
+    font-size: 16px;
+    margin: 0;
+    max-width: 600px;
+    line-height: 1.5;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .service-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    transition: border-color 0.2s;
+  }
+  .service-card:hover {
+    border-color: var(--accent);
+  }
+  .service-card h3 {
+    margin: 0 0 12px;
+    font-size: 20px;
+    color: var(--text);
+  }
+  .service-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+</style>
