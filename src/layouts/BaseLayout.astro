@@ -80,7 +80,19 @@ const { title = "Kdizajn — Test2Mint" } = Astro.props;
       </div>
     </main>
     <footer class="site-footer">
-      <div class="container">Kdizajn — Mint N7010 Workflow</div>
+      <div class="container">
+        kDizajn -- Mint N7010 <span id="live-clock"></span>
+      </div>
     </footer>
+    <script>
+      function updateClock() {
+        const clock = document.getElementById("live-clock");
+        if (clock) {
+          clock.textContent = new Date().toLocaleString();
+        }
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+    </script>
   </body>
 </html>
