@@ -1,34 +1,41 @@
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
 ---
- 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Kdizajn — Mint Test OK</title>
-		<style>
-			body {
-				background-color: #0f172a;
-				color: #ffffff;
-				display: flex;
-				justify-content: center;
-				align-items: center;
-				height: 100vh;
-				margin: 0;
-				font-family: system-ui, sans-serif;
-			}
-			.content {
-				text-align: center;
-			}
-		</style>
-	</head>
-	<body>
-		<div class="content">
-			<h1>Kdizajn — Mint Test OK</h1>
-			<p>{new Date().toLocaleDateString()}</p>
-		</div>
-	</body>
-</html>
+<BaseLayout title="Kdizajn — GSAP Test">
+  <section class="hero-wrap space-y-8">
+    <div class="space-y-2">
+      <h1 class="hero-title text-3xl font-bold">Kdizajn — Mint Test OK</h1>
+      <p class="hero-sub text-slate-400">Lokalni build i Cloudflare deploy aktivni.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="gsap-card p-5 rounded-lg border border-slate-800 bg-slate-900/60">Kartica 1</div>
+      <div class="gsap-card p-5 rounded-lg border border-slate-800 bg-slate-900/60">Kartica 2</div>
+      <div class="gsap-card p-5 rounded-lg border border-slate-800 bg-slate-900/60">Kartica 3</div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import gsap from "gsap";
+
+  const ctx = gsap.context(() => {
+    gsap.from(".hero-title, .hero-sub", {
+      y: 20,
+      opacity: 0,
+      duration: 0.7,
+      stagger: 0.12,
+      ease: "power2.out",
+    });
+
+    gsap.from(".gsap-card", {
+      y: 18,
+      opacity: 0,
+      duration: 0.6,
+      stagger: 0.1,
+      delay: 0.2,
+      ease: "power2.out",
+    });
+  });
+
+  document.addEventListener("astro:before-swap", () => ctx.revert(), { once: true });
+</script>
