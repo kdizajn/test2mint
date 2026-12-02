@@ -10,19 +10,77 @@ const { title = "Kdizajn — Test2Mint" } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --surface: #1e293b;
+        --border: #334155;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background: var(--bg);
+        color: var(--text);
+        font-family: system-ui, -apple-system, sans-serif;
+      }
+      .site-header,
+      .site-footer {
+        border-color: var(--border);
+        padding: 16px 24px;
+      }
+      .site-header {
+        border-bottom: 1px solid var(--border);
+      }
+      .site-footer {
+        border-top: 1px solid var(--border);
+        text-align: center;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .container {
+        width: 100%;
+        max-width: 960px;
+        margin: 0 auto;
+      }
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand {
+        font-weight: 700;
+      }
+      .tag {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .site-main {
+        flex: 1;
+        padding: 48px 24px;
+      }
+    </style>
   </head>
-  <body class="bg-[#0f172a] text-slate-100 min-h-screen flex flex-col">
-    <header class="border-b border-slate-800 px-6 py-4">
-      <div class="max-w-5xl mx-auto flex items-center justify-between">
-        <span class="font-semibold tracking-tight">Kdizajn</span>
-        <span class="text-xs text-slate-400">Astro + GSAP</span>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <span class="brand">Kdizajn</span>
+        <span class="tag">Astro + GSAP</span>
       </div>
     </header>
-    <main class="flex-1 max-w-5xl w-full mx-auto px-6 py-12">
-      <slot />
+    <main class="site-main">
+      <div class="container">
+        <slot />
+      </div>
     </main>
-    <footer class="border-t border-slate-800 px-6 py-4 text-center text-xs text-slate-500">
-      Kdizajn — Mint N7010 Workflow
+    <footer class="site-footer">
+      <div class="container">Kdizajn — Mint N7010 Workflow</div>
     </footer>
   </body>
 </html>

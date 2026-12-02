@@ -2,18 +2,49 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 <BaseLayout title="Kdizajn — GSAP Test">
-  <section class="hero-wrap space-y-8">
-    <div class="space-y-2">
-      <h1 class="hero-title text-3xl font-bold">Kdizajn — Mint Test OK</h1>
-      <p class="hero-sub text-slate-400">Lokalni build i Cloudflare deploy aktivni.</p>
+  <section class="hero-wrap">
+    <div class="hero-head">
+      <h1 class="hero-title">Kdizajn — Mint Test OK</h1>
+      <p class="hero-sub">Lokalni build i Cloudflare deploy aktivni.</p>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-      <div class="gsap-card p-5 rounded-lg border border-slate-800 bg-slate-900/60">Kartica 1</div>
-      <div class="gsap-card p-5 rounded-lg border border-slate-800 bg-slate-900/60">Kartica 2</div>
-      <div class="gsap-card p-5 rounded-lg border border-slate-800 bg-slate-900/60">Kartica 3</div>
+    <div class="cards-grid">
+      <div class="gsap-card">Kartica 1</div>
+      <div class="gsap-card">Kartica 2</div>
+      <div class="gsap-card">Kartica 3</div>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .hero-head {
+    margin-bottom: 32px;
+  }
+  .hero-title {
+    margin: 0 0 8px;
+    font-size: 32px;
+    line-height: 1.2;
+  }
+  .hero-sub {
+    margin: 0;
+    color: #94a3b8;
+  }
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .gsap-card {
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    background: #1e293b;
+  }
+  @media (max-width: 700px) {
+    .cards-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
 
 <script>
   import gsap from "gsap";
